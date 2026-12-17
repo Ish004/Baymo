@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_baymo-vest._tcp</string>
+	</array>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Advertises this phone as a test vest so Baymo can receive a Bluetooth ECG.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Connects Baymo to Vest Simulator on another phone to receive generated test ECG and sensor events.</string>
+</dict>
+</plist>

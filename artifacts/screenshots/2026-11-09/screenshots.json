@@ -1,0 +1,121 @@
+[
+  {
+    "file": "13-olaf-welcome.png",
+    "title": "Добро пожаловать",
+    "group": "Baymo",
+    "width": 1206,
+    "height": 2622
+  },
+  {
+    "file": "01-olaf-home-ecg.png",
+    "title": "Главная · пора записать ЭКГ",
+    "group": "Baymo",
+    "width": 1206,
+    "height": 2622
+  },
+  {
+    "file": "02-olaf-home-journal.png",
+    "title": "Главная · журнал между ЭКГ",
+    "group": "Baymo",
+    "width": 1206,
+    "height": 2622
+  },
+  {
+    "file": "03-olaf-journal.png",
+    "title": "Журнал · сохранённая активность",
+    "group": "Baymo",
+    "width": 1206,
+    "height": 2622
+  },
+  {
+    "file": "04-olaf-history.png",
+    "title": "История · недельный таймлайн",
+    "group": "Baymo",
+    "width": 1206,
+    "height": 2622
+  },
+  {
+    "file": "05-olaf-calendar.png",
+    "title": "Календарь",
+    "group": "Baymo",
+    "width": 1206,
+    "height": 2622
+  },
+  {
+    "file": "06-olaf-preparation.png",
+    "title": "Подготовка к записи",
+    "group": "Baymo",
+    "width": 1206,
+    "height": 2622
+  },
+  {
+    "file": "07-olaf-saved-ecg.png",
+    "title": "Сохранённая ЭКГ",
+    "group": "Baymo",
+    "width": 1206,
+    "height": 2622
+  },
+  {
+    "file": "08-olaf-profile.png",
+    "title": "Профиль",
+    "group": "Baymo",
+    "width": 1206,
+    "height": 2622
+  },
+  {
+    "file": "09-olaf-baseline.png",
+    "title": "Baseline · версии",
+    "group": "Baseline и анализ",
+    "width": 1206,
+    "height": 2622
+  },
+  {
+    "file": "10-olaf-baseline-preview.png",
+    "title": "Baseline · просмотр перед сохранением",
+    "group": "Baseline и анализ",
+    "width": 1206,
+    "height": 2622
+  },
+  {
+    "file": "11-olaf-analysis.png",
+    "title": "Анализ · модель не подключена",
+    "group": "Baseline и анализ",
+    "width": 1206,
+    "height": 2622
+  },
+  {
+    "file": "12-olaf-attempts.png",
+    "title": "История попыток анализа",
+    "group": "Baseline и анализ",
+    "width": 1206,
+    "height": 2622
+  },
+  {
+    "file": "14-vest-simulator-home.png",
+    "title": "Симулятор · главный экран",
+    "group": "Vest Simulator",
+    "width": 1179,
+    "height": 2556
+  },
+  {
+    "file": "15-vest-simulator-pairing.png",
+    "title": "Симулятор · подключение",
+    "group": "Vest Simulator",
+    "width": 1179,
+    "height": 2556
+  },
+  {
+    "file": "16-vest-simulator-signal.png",
+    "title": "Симулятор · параметры сигнала",
+    "group": "Vest Simulator",
+    "width": 1179,
+    "height": 2556
+  },
+  {
+    "file": "17-vest-simulator-sensors.png",
+    "title": "Симулятор · датчики и сбои",
+    "group": "Vest Simulator",
+    "width": 1179,
+    "height": 2556
+  }
+]

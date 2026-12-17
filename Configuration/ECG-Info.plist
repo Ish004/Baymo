@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Confirms your identity before deleting saved Baymo data.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_baymo-vest._tcp</string>
+		<string>_baymo-clinic._tcp</string>
+	</array>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Baymo connects to the ECG belt over Bluetooth to receive a recording, and to Vest Simulator on another phone for a test ECG.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Connects Baymo to Vest Simulator on another phone to receive generated test ECG and sensor events. Connects to a nearby Mac to link this phone and sync recordings. Nothing is sent over the internet.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>bluetooth-central</string>
+	</array>
+</dict>
+</plist>

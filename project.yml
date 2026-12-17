@@ -1,0 +1,277 @@
+# Source of truth for ECG.xcodeproj. Regenerate with ./scripts/generate-project.sh
+name: ECG
+options:
+  minimumXcodeGenVersion: 2.46.0
+  xcodeVersion: '27.2'
+  deploymentTarget:
+    iOS: '27.0'
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+configFiles:
+  Debug: Configuration/Signing.xcconfig
+  Release: Configuration/Signing.xcconfig
+settings:
+  base:
+    CLANG_WARN_RANGE_LOOP_ANALYSIS: 'YES'
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: 'YES'
+    CLANG_WARN_INFINITE_RECURSION: 'YES'
+    GCC_WARN_UNUSED_VARIABLE: 'YES'
+    CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING: 'YES'
+    CLANG_WARN_UNGUARDED_AVAILABILITY: YES_AGGRESSIVE
+    COPY_PHASE_STRIP: 'NO'
+    CLANG_WARN_BOOL_CONVERSION: 'YES'
+    CLANG_WARN_ENUM_CONVERSION: 'YES'
+    CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS: 'YES'
+    CLANG_WARN_COMMA: 'YES'
+    CLANG_WARN_INT_CONVERSION: 'YES'
+    ENABLE_STRICT_OBJC_MSGSEND: 'YES'
+    CLANG_WARN_DOCUMENTATION_COMMENTS: 'YES'
+    CLANG_WARN_SUSPICIOUS_MOVE: 'YES'
+    SDKROOT: iphoneos
+    CLANG_WARN_EMPTY_BODY: 'YES'
+    MTL_FAST_MATH: 'YES'
+    IPHONEOS_DEPLOYMENT_TARGET: '27.0'
+    CLANG_ENABLE_OBJC_ARC: 'YES'
+    GCC_WARN_UNINITIALIZED_AUTOS: YES_AGGRESSIVE
+    GCC_C_LANGUAGE_STANDARD: gnu17
+    CLANG_ENABLE_MODULES: 'YES'
+    ALWAYS_SEARCH_USER_PATHS: 'NO'
+    CLANG_WARN_DIRECT_OBJC_ISA_USAGE: YES_ERROR
+    CLANG_WARN_CONSTANT_CONVERSION: 'YES'
+    GCC_NO_COMMON_BLOCKS: 'YES'
+    CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF: 'YES'
+    CLANG_WARN_OBJC_ROOT_CLASS: YES_ERROR
+    LOCALIZATION_PREFERS_STRING_CATALOGS: 'YES'
+    CLANG_CXX_LANGUAGE_STANDARD: gnu++20
+    GCC_WARN_64_TO_32_BIT_CONVERSION: 'YES'
+    CLANG_WARN__DUPLICATE_METHOD_MATCH: 'YES'
+    GCC_WARN_UNDECLARED_SELECTOR: 'YES'
+    CLANG_ANALYZER_NONNULL: 'YES'
+    CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION: YES_AGGRESSIVE
+    CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER: 'YES'
+    CLANG_ENABLE_OBJC_WEAK: 'YES'
+    CLANG_WARN_STRICT_PROTOTYPES: 'YES'
+    ENABLE_USER_SCRIPT_SANDBOXING: 'YES'
+    GCC_WARN_ABOUT_RETURN_TYPE: YES_ERROR
+    GCC_WARN_UNUSED_FUNCTION: 'YES'
+    CLANG_WARN_UNREACHABLE_CODE: 'YES'
+    CLANG_WARN_NON_LITERAL_NULL_CONVERSION: 'YES'
+    CLANG_WARN_OBJC_LITERAL_CONVERSION: 'YES'
+  configs:
+    Debug:
+      SWIFT_OPTIMIZATION_LEVEL: -Onone
+      ONLY_ACTIVE_ARCH: 'YES'
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG $(inherited)
+      MTL_ENABLE_DEBUG_INFO: INCLUDE_SOURCE
+      ENABLE_TESTABILITY: 'YES'
+      DEBUG_INFORMATION_FORMAT: dwarf
+      GCC_DYNAMIC_NO_PIC: 'NO'
+      GCC_OPTIMIZATION_LEVEL: '0'
+      GCC_PREPROCESSOR_DEFINITIONS:
+      - DEBUG=1
+      - $(inherited)
+    Release:
+      DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
+      ENABLE_NS_ASSERTIONS: 'NO'
+      SWIFT_COMPILATION_MODE: wholemodule
+      MTL_ENABLE_DEBUG_INFO: 'NO'
+      VALIDATE_PRODUCT: 'YES'
+fileGroups:
+- README.md
+- project.yml
+- Configuration/Signing.xcconfig
+- Configuration/Local.example.xcconfig
+- Configuration/ECG-Info.plist
+- Configuration/ECG.entitlements
+- Configuration/VestSimulator-Info.plist
+- Configuration/BaymoLiveActivity-Info.plist
+targets:
+  ECG:
+    type: application
+    platform: iOS
+    sources:
+    - path: ECG
+      excludes:
+      - Resources/IllustrationMotion
+    - path: ECG/Resources/IllustrationMotion
+      type: folder
+      buildPhase: resources
+    - VestLink
+    - LiveActivity
+    dependencies:
+    - target: BaymoLiveActivity
+    settings:
+      base:
+        CODE_SIGN_ENTITLEMENTS: Configuration/ECG.entitlements
+        # Portrait only: the check, the vest diagram and the results are laid out for an upright phone.
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        MARKETING_VERSION: '1.0'
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait
+        # iPad only honours a fixed orientation for full-screen apps.
+        INFOPLIST_KEY_UIRequiresFullScreen: 'YES'
+        CURRENT_PROJECT_VERSION: '1'
+        PRODUCT_BUNDLE_IDENTIFIER: $(ECG_BUNDLE_ID_PREFIX).ECG
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        STRING_CATALOG_GENERATE_SYMBOLS: 'YES'
+        INFOPLIST_KEY_CFBundleDisplayName: Baymo
+        INFOPLIST_KEY_UILaunchScreen_Generation: 'YES'
+        INFOPLIST_KEY_NSHealthShareUsageDescription: Reads the ECG recordings you take with Apple Watch, so they can be checked
+          and saved for your doctor.
+        TARGETED_DEVICE_FAMILY: 1,2
+        CODE_SIGN_STYLE: Automatic
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        LD_RUNPATH_SEARCH_PATHS:
+        - $(inherited)
+        - '@executable_path/Frameworks'
+        SWIFT_VERSION: '5.0'
+        PRODUCT_NAME: $(TARGET_NAME)
+        SWIFT_APPROACHABLE_CONCURRENCY: 'YES'
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: 'YES'
+        INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: To turn what you say into a diary note. The sound isn't kept.
+        ENABLE_PREVIEWS: 'YES'
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: To turn what you say into a diary note. The sound isn't kept.
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: 'YES'
+        SWIFT_EMIT_LOC_STRINGS: 'YES'
+        SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY: 'YES'
+        INFOPLIST_FILE: Configuration/ECG-Info.plist
+        GENERATE_INFOPLIST_FILE: 'YES'
+      configs:
+        Debug: {}
+        Release: {}
+  BaymoLiveActivity:
+    type: app-extension
+    platform: iOS
+    sources:
+    - BaymoLiveActivity
+    - LiveActivity
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(ECG_BUNDLE_ID_PREFIX).ECG.LiveActivity
+        INFOPLIST_FILE: Configuration/BaymoLiveActivity-Info.plist
+        GENERATE_INFOPLIST_FILE: 'YES'
+        INFOPLIST_KEY_CFBundleDisplayName: Baymo
+        MARKETING_VERSION: '1.0'
+        CURRENT_PROJECT_VERSION: '1'
+        TARGETED_DEVICE_FAMILY: 1,2
+        CODE_SIGN_STYLE: Automatic
+        PRODUCT_NAME: $(TARGET_NAME)
+        SKIP_INSTALL: 'YES'
+        SWIFT_VERSION: '5.0'
+        SWIFT_APPROACHABLE_CONCURRENCY: 'YES'
+        LD_RUNPATH_SEARCH_PATHS:
+        - $(inherited)
+        - '@executable_path/Frameworks'
+        - '@executable_path/../../Frameworks'
+      configs:
+        Debug: {}
+        Release: {}
+  VestSimulator:
+    type: application
+    platform: iOS
+    sources:
+    - VestSimulator
+    - VestLink
+    settings:
+      base:
+        SWIFT_APPROACHABLE_CONCURRENCY: 'YES'
+        SWIFT_VERSION: '5.0'
+        MARKETING_VERSION: '1.0'
+        INFOPLIST_FILE: Configuration/VestSimulator-Info.plist
+        TARGETED_DEVICE_FAMILY: 1,2
+        GENERATE_INFOPLIST_FILE: 'YES'
+        INFOPLIST_KEY_UILaunchScreen_Generation: 'YES'
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft
+          UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_CFBundleDisplayName: Vest Simulator
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        CODE_SIGN_STYLE: Automatic
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        PRODUCT_NAME: $(TARGET_NAME)
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: 'YES'
+        IPHONEOS_DEPLOYMENT_TARGET: '27.0'
+        CURRENT_PROJECT_VERSION: '1'
+        PRODUCT_BUNDLE_IDENTIFIER: $(ECG_BUNDLE_ID_PREFIX).VestSimulator
+      configs:
+        Debug: {}
+        Release: {}
+  ECGTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+    - ECGTests
+    settings:
+      base:
+        CURRENT_PROJECT_VERSION: '1'
+        BUNDLE_LOADER: $(TEST_HOST)
+        SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY: 'YES'
+        MARKETING_VERSION: '1.0'
+        TARGETED_DEVICE_FAMILY: 1,2
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/ECG.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ECG
+        GENERATE_INFOPLIST_FILE: 'YES'
+        STRING_CATALOG_GENERATE_SYMBOLS: 'NO'
+        CODE_SIGN_STYLE: Automatic
+        PRODUCT_NAME: $(TARGET_NAME)
+        SWIFT_EMIT_LOC_STRINGS: 'NO'
+        SWIFT_VERSION: '5.0'
+        IPHONEOS_DEPLOYMENT_TARGET: '27.0'
+        SWIFT_APPROACHABLE_CONCURRENCY: 'YES'
+        PRODUCT_BUNDLE_IDENTIFIER: $(ECG_BUNDLE_ID_PREFIX).ECGTests
+      configs:
+        Debug: {}
+        Release: {}
+    dependencies:
+    - target: ECG
+  ECGUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+    - ECGUITests
+    settings:
+      base:
+        CURRENT_PROJECT_VERSION: '1'
+        MARKETING_VERSION: '1.0'
+        TARGETED_DEVICE_FAMILY: 1,2
+        TEST_TARGET_NAME: ECG
+        GENERATE_INFOPLIST_FILE: 'YES'
+        STRING_CATALOG_GENERATE_SYMBOLS: 'NO'
+        CODE_SIGN_STYLE: Automatic
+        PRODUCT_NAME: $(TARGET_NAME)
+        SWIFT_EMIT_LOC_STRINGS: 'NO'
+        SWIFT_VERSION: '5.0'
+        SWIFT_APPROACHABLE_CONCURRENCY: 'YES'
+        SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY: 'YES'
+        PRODUCT_BUNDLE_IDENTIFIER: $(ECG_BUNDLE_ID_PREFIX).ECGUITests
+      configs:
+        Debug: {}
+        Release: {}
+    dependencies:
+    - target: ECG
+schemes:
+  ECG:
+    build:
+      targets:
+        ECG: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+      - name: ECGTests
+        parallelizable: false
+      - name: ECGUITests
+        parallelizable: false
+    profile:
+      config: Release
+    archive:
+      config: Release
+  VestSimulator:
+    build:
+      targets:
+        VestSimulator: all
+    run:
+      config: Debug
+    profile:
+      config: Release
+    archive:
+      config: Release
